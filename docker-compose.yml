@@ -1,0 +1,27 @@
+
+services:
+  xmpp:
+    build: .
+    container_name: xmpp
+    restart: unless-stopped
+    network_mode: host
+    ports:
+      - "5222:5222"
+      - "5269:5269"
+      - "5280:5280"
+    volumes:
+      - ./data:/var/lib/ejabberd
+      - ./config:/etc/ejabberd
+    environment:
+      - ERLANG_NODE=ejabberd@xmpp
+      - ERLANG_COOKIE=secretcookie
+      - EJABBERD_ADMIN=admin
+      - EJABBERD_ADMIN_PASSWORD=adminpassword
+      - EJABBERD_HOST=buildzion.net
+      - EJABBERD_LOG_LEVEL=info
+      - EJABBERD_LOG_ROTATE_SIZE=10MB
+      - EJABBERD_LOG_ROTATE_COUNT=5
+      - EJABBERD_LOG_ROTATE_COMPRESS=true
+      - EJABBERD_LOG_ROTATE_INTERVAL=1d
+      - OAUTH_CONFIG_FILE=/etc/ejabberd/oauth_config.yml
+      - EJABBERD_CONFIG_PATH=/etc/ejabberd/ejabberd.yml
